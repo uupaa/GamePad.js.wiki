@@ -4,8 +4,8 @@ GamePad.js は [GamePad API](http://www.w3.org/TR/gamepad/) を使いやすく�
 
 | GamePad           | D-PAD    | Analog<br>Stick | Analog<br>Stick<br>Push | A/B   | X/Y | L1/R1 | Analog<br>L2/R2 |
 |-------------------|----------|-------|---------------|-------|------|-------|-----|
-| [Nexus Player][]  | ✅<br>8方向 | ✅ | ✅           | ✅    | ✅  |  ✅   | ✅ |
-| [FC-30][]         | ✅<br>4方向 |    |              |  ✅    | ✅ |  ✅   |      |
+| [Nexus Player][]  | ✅<br>8 directions | ✅ | ✅           | ✅    | ✅  |  ✅   | ✅ |
+| [FC-30][]         | ✅<br>4 directions |    |              |  ✅    | ✅ |  ✅   |      |
 
 
 
