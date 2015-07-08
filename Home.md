@@ -6,8 +6,8 @@ GamePad.js は [GamePad API](http://www.w3.org/TR/gamepad/) を使いやすく�
 |-------------------|--------------|-----|-----|-------|------------|-------|--------------|
 | [Nexus Player][]  | ✅<br>8 dirs | ✅ | ✅  | ✅    | ✅<br>Analog | ✅    |✅<br>Analog |
 | [FC-30][]         | ✅<br>4 dirs |     | ✅  | ✅   |            |        |             |
-| [BGCFC801][]      | ✅<br>8 dirs | ✅ | ✅  | ✅    |            | ✅<br>START/SELECT    |              |
-| [BSGP801][]       | ✅<br>8 dirs | ✅ | ✅  | ✅    |            | ✅<br>START/SELECT    |              |
+| [BGCFC801][]      | ✅<br>8 dirs | ✅ | ✅  | ✅    |            | ✅<br>START<br>SELECT    |              |
+| [BSGP801][]       | ✅<br>8 dirs | ✅ | ✅  | ✅    |            | ✅<br>START<br>SELECT    |              |
 
 
 
