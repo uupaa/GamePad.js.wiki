@@ -1,10 +1,10 @@
-GamePad.js は [GamePad API](http://www.w3.org/TR/gamepad/) を使いやすくラップしたものです。
+↕️GamePad.js は [GamePad API](http://www.w3.org/TR/gamepad/) を使いやすくラップしたものです。
 
 ## Support Devices
 
 | GamePad                       | D-PAD    | Stick  | A   | B  |  X  |  Y | L1 | R1 | L2 | R2 |
 |-------------------------------|----------|--------|-----|----|-----|----|----|-----|---|-----|
-| [GamePad for Nexus Player][]  | ✅ 8方向 | ✅ x 2 | ✅  | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| [GamePad for Nexus Player][]  | ✅ 8方向 | ✅    | ✅  | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | [FC-30][]                     | ✅ 4方向 |        | ✅  | ✅ | ✅ | ✅ | ✅ | ✅ |    |    |
 
 
