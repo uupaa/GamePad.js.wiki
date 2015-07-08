@@ -2,7 +2,7 @@ GamePad.js は [GamePad API](http://www.w3.org/TR/gamepad/) を使いやすく�
 
 ## Support Devices and Functions
 
-| GamePad           | D-PAD        | Stick         | A/B | X/Y | L1/R1 | L2/R2 | L3/R3 |
+| GamePad           | D-PAD        | Stick L/R     | A/B | X/Y | L1/R1 | L2/R2 | L3/R3 |
 |-------------------|--------------|---------------|-----|-----|-------|-------|-------|
 | [Nexus Player][]  | ✅<br>8 dirs | ✅<br>Analog | ✅  | ✅  | ✅    | ✅<br>Analog | ✅    |
 | [FC-30][]         | ✅<br>4 dirs |              | ✅  | ✅  | ✅    |               |       |
