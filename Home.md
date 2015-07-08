@@ -5,9 +5,9 @@ GamePad.js は [GamePad API](http://www.w3.org/TR/gamepad/) を使いやすく�
 | GamePad           | D-PAD<br>directions | A/B | X/Y | L1/R1 | L2/R2      | L3/R3 | Stick L/R     |
 |-------------------|--------------|-----|-----|-------|------------|-------|--------------|
 | [Nexus Player][]  | ✅8 | ✅ | ✅  | ✅    | ✅<br>Analog | ✅    |✅<br>Analog |
-| [FC-30][]         | ✅4 |     | ✅  | ✅   |            |        |             |
-| [BGCFC801][]      | ✅8 | ✅ | ✅  | ✅    |            | ✅<br>START/<br>SELECT    |              |
-| [BSGP801][]       | ✅8 | ✅ | ✅  | ✅    |            | ✅<br>START/<br>SELECT    |              |
+| [FC-30][]         | ✅4 | ✅ | ✅  | ✅    |              |        |             |
+| [BGCFC801][]      | ✅8 | ✅ | ✅  | ✅    |              | ✅<br>START/<br>SELECT    |              |
+| [BSGP801][]       | ✅8 | ✅ | ✅  | ✅    |              | ✅<br>START/<br>SELECT    |              |
 
 
 
