@@ -2,12 +2,23 @@ GamePad.js は [GamePad API](http://www.w3.org/TR/gamepad/) を使いやすく�
 
 ## Support Devices
 
+GamePad.js がサポートしているゲームパッドの一覧です。  
+TYPE = "MODERN" は L2/R2がアナログで、アナログスティックを持っているPS2相当で、
+TYPE = "RETRO" は スーパーファミコン相当のパッドです。
 
-- TYPE = "MODERN"
+- D-PAD は十字キー(U,R,D,L)です。値は 0 or 1 で、押されていると 1 になります
+- A,B,X,Y,L1,R1 はボタンです。値は 0 or 1 で、押されていると 1 になります
+- L2,R2 はアナログ入力です。本来の値は -1 ~ 0 ~ +1 ですが、GamePad#value から取得する値は 0,1,2 の整数になります
+- L3,R3 はボタンです。値は 0 or 1 でアナログスティックを押し込むと 1 になります
+- L Stick, R Stick はアナログ入力(LSX, LSY, RSX, RSY)です。本来の値は -1 ~ 0 ~ +1 ですが、GamePad#value から取得する値は 0~14 の15段階になります
 
-  | GamePad           | D-PAD | A/B | X/Y | L1/R1 | L2/R2      | L3/R3 | Stick L/R     |
-  |-------------------|------|-----|-----|--------|------------|-------|--------------|
-  | [Nexus Player][]  | ✅8  | ✅ | ✅  | ✅     | ✅<br>Analog | ✅    |✅<br>Analog |
+
+
+- TYPE = "MODERN" 
+
+  | GamePad           | D-PAD | A/B | X/Y | L1/R1 | L2/R2 | L3/R3 | L Stick/R Stick |
+  |-------------------|------|-----|-----|--------|-------|-------|-----------------|
+  | [Nexus Player][]  | ✅8  | ✅ | ✅  | ✅     | ✅    | ✅   |✅               |
 
 - TYPE = "RETRO"
 
