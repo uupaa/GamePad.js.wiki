@@ -1,20 +1,21 @@
 GamePad.js は [GamePad API](http://www.w3.org/TR/gamepad/) を使いやすくラップしたものです。
 
-## Support Devices and Functions
+## Support Devices
 
-### TYPE = "MODERN"
 
-| GamePad           | D-PAD | A/B | X/Y | L1/R1 | L2/R2      | L3/R3 | Stick L/R     |
-|-------------------|------|-----|-----|--------|------------|-------|--------------|
-| [Nexus Player][]  | ✅8  | ✅ | ✅  | ✅     | ✅<br>Analog | ✅    |✅<br>Analog |
+- TYPE = "MODERN"
 
-### TYPE = "RETRO"
+  | GamePad           | D-PAD | A/B | X/Y | L1/R1 | L2/R2      | L3/R3 | Stick L/R     |
+  |-------------------|------|-----|-----|--------|------------|-------|--------------|
+  | [Nexus Player][]  | ✅8  | ✅ | ✅  | ✅     | ✅<br>Analog | ✅    |✅<br>Analog |
 
-| GamePad           | D-PAD | A/B | X/Y | L1/R1 | START/SELECT |
-|-------------------|-------|-----|-----|-------|--------------|
-| [FC-30][]         | ✅4   | ✅ | ✅  | ✅    |              |
-| [BGCFC801][]      | ✅8   | ✅ | ✅  | ✅    | ✅           |
-| [BSGP801][]       | ✅8   | ✅ | ✅  | ✅    | ✅           |
+- TYPE = "RETRO"
+
+  | GamePad           | D-PAD | A/B | X/Y | L1/R1 | START/SELECT |
+  |-------------------|-------|-----|-----|-------|--------------|
+  | [FC-30][]         | ✅4   | ✅ | ✅  | ✅    |              |
+  | [BGCFC801][]      | ✅8   | ✅ | ✅  | ✅    | ✅           |
+  | [BSGP801][]       | ✅8   | ✅ | ✅  | ✅    | ✅           |
 
 
 
