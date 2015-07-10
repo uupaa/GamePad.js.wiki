@@ -1,4 +1,4 @@
-GamePad.js は [GamePad API](http://www.w3.org/TR/gamepad/) を使いやすくラップしたものです。
+GamePad.js は [Gamepad API](http://www.w3.org/TR/gamepad/) を使いやすくラップしたものです。
 
 `var pads = new GamePads()` を行い、ゲームパッドの接続を待ちます。  
 パッドを接続すると `pads[0]` に最初に接続したパッドの情報が格納されます。ゲームパッドは同時に4つまで接続できます。
