@@ -49,15 +49,5 @@ function input(currentValue, // @arg Object - { U,R,D,L,A,B,X,Y,L1,R1,L2,R2,L3,R
 
 
 
-`pads[0].value = { U,R,D,L,A,B,X,Y,L1,R1,L2,R2,L3,R3,LSX,LSY,RSX,RSY }` から、最初に接続したパッドの状態を取得できます。
-
-- U,R,D,L は D-PAD(十字キー)です。値は 0 or 1 で、押されていると 1 になります
-- A,B,X,Y,L1,R1 は ボタンです。値は 0 or 1 で、押されていると 1 になります
-- L2,R2 は アナログボタンです。値は 0,1,2 です。押されていないと 0 です
-- L3,R3 は ボタンです。値は 0 or 1 です。アナログスティックを押し込むと 1 になります
-- LSX,LSY,RSX,RSY は アナログスティックです。値は 0 ~ 14 の15段階です。ニュートラルは 7 です
-
-
-`pads[0].edge = { U,R,D,L,A,B,X,Y,L1,R1,L2,R2,L3,R3,LSX,LSY,RSX,RSY }` から、前回との差分情報を取得できます。全て Boolean 値です。変化した場所が true になります。
 
 サポートしている[デバイスの一覧](./Device)も御覧ください。
