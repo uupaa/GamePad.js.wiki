@@ -26,21 +26,21 @@ function gameLoop() {
 }
 gameLoop();
 
-function input(currentValue, // @arg Object - { U,R,D,L,A,B,X,Y,L1,R1,L2,R2,L3,R3,LSX,LSY,RSX,RSY }
-               edge) {       // @arg Object - { U,R,D,L,A,B,X,Y,L1,R1,L2,R2,L3,R3,LSX,LSY,RSX,RSY }
+function input(value,  // @arg Object - current values. { U,R,D,L,A,B,X,Y,L1,R1,L2,R2,L3,R3,LSX,LSY,RSX,RSY }
+               edge) { // @arg Object - edge values.    { U,R,D,L,A,B,X,Y,L1,R1,L2,R2,L3,R3,LSX,LSY,RSX,RSY }
     // --- Jump ---
     if (edge.A) {
-        if (currentValue.A) {  // A BUTTON OFF -> ON
+        if (value.A) {     // A BUTTON OFF -> ON
             startJump(...);
-        } else {               // A BUTTON ON -> OFF
+        } else {           // A BUTTON ON -> OFF
             endJump(...);
         }
     }
 
     // --- D-PAD ---
-    if (currentValue.L) {
+    if (value.L) {
         moveLeft(...);
-    } else if (currentValue.R) {
+    } else if (value.R) {
         moveRight(...);
     }
 }
