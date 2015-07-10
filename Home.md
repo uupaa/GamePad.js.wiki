@@ -59,4 +59,4 @@ function input(currentValue, // @arg Object - { U,R,D,L,A,B,X,Y,L1,R1,L2,R2,L3,R
 
 `pads[0].edge = { U,R,D,L,A,B,X,Y,L1,R1,L2,R2,L3,R3,LSX,LSY,RSX,RSY }` から、前回との差分情報を取得できます。全て Boolean 値です。変化した場所が true になります。
 
-サポートしている[デバイスの一覧](./Device)も御覧ください
+サポートしている[デバイスの一覧](./Device)も御覧ください。
