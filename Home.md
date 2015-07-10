@@ -3,14 +3,13 @@ GamePad.js は [Gamepad API](http://www.w3.org/TR/gamepad/) を使いやすく�
 `var pads = new GamePads()` を行い、ゲームパッドの接続を待ちます。  
 パッドを接続すると `pads[0]` に最初に接続したパッドの情報が格納されます。ゲームパッドは同時に4つまで接続できます。
 
-最新のパッド情報の取得は、`pads.scan()` で行います。
 
 ```js
 var pads = new GamePads();
 
 function gameLoop() {
     if (pads.active) { // 接続中のパッドがあれば true
-        pads.scan();   // ボタンやスティックの入力をスキャンします
+        pads.scan();   // 最新のボタンやスティックの状態をスキャンします
 
         if (pads[0]) { // 最初に接続されたパッドが有効か
             input(pads[0].value, // パッドのボタンやスティックの現在値
