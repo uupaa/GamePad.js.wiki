@@ -8,22 +8,22 @@ GamePad.js が提供している API です。
 
 `var pads = new GamePads(connect:Function = null, disconnect:Function = null)` で、ゲームパッドの接続を開始します。
 
-最初に接続されたパッドは pads[0] にアサインされます。  
-パッドの情報は pads.scan() を行った後に、pads[0].value や pads[0].edge を通じて取得できます。
+connect にはパッド接続時にコールバックする関数 connect(player:UINT8):void を指定します。省略が可能です。    
+player にはプレイヤー番号が格納されています。この値は数値の 0,1,2,3 のいずれかになります。
 
-connect にはパッド接続時にコールバックする関数 connect(player:UINT8):void を指定します。player にはプレイヤー番号が格納されています。この値は数値の 0,1,2,3 のいずれかになります。
+disconnect にはパッド切断時にコールバックする関数 disconnect(player:UINT8):void を指定します。省略が可能です。
 
-disconnect にはパッド切断時にコールバックする関数 disconnect(player:UINT8):void を指定します。
+最初に接続されたパッドの情報は pads[0] から取得できます。  
 
 ## GamePads.prototype.active
 
-GamePads#active:Boolean は、パッドが1つでも接続中なら true になります。
+GamePads#active:Boolean は、ゲームパッド接続中に true になります。
 
 ## GamePads.prototype.scan
 
-GamePads#scan():void は、ゲームパッドの情報を最新の状態に更新します。
+GamePads#scan():void は、ゲームパッドの情報を更新します。
 
-scan() 実行後に、pads[n].value や pads[n].edge を通じてゲームパッドの情報を取得できます。
+最新の情報は pads.scan() を行った後に pads[n].value と pads[n].edge から取得できます。
 
 ```js
 var pads = new GamePads();
@@ -43,15 +43,39 @@ gameLoop();
 
 ### pads[n].value
 
-`pads[n].value = { U,R,D,L,A,B,X,Y,L1,R1,L2,R2,L3,R3,LSX,LSY,RSX,RSY }` から、最初に接続したパッドの状態を取得できます。
+`pads[n].value = { U, R, D, L, A, B, X, Y, L1, R1, L2, R2, L3, R3, LSX, LSY, RSX, RSY }` から、接続中のゲームパッドの状態を取得できます。
 
-- U,R,D,L は D-PAD(十字キー)です。値は 0 or 1 で、押されていると 1 になります
-- A,B,X,Y,L1,R1 は ボタンです。値は 0 or 1 で、押されていると 1 になります
-- L2,R2 は アナログボタンです。値は 0,1,2 です。押されていないと 0 です
-- L3,R3 は ボタンです。値は 0 or 1 です。アナログスティックを押し込むと 1 になります
-- LSX,LSY,RSX,RSY は アナログスティックです。値は 0 ~ 14 の15段階です。ニュートラルは 7 です
+
+| KEY | LOW | HIGH | NEUTRAL | ANALOG |                  |
+|-----|-----|------|---------|--------|------------------|
+| U   | 0   |   1  |    0    |        | D-PAD UP         |
+| R   | 0   |   1  |    0    |        | D-PAD RIGHT      |
+| D   | 0   |   1  |    0    |        | D-PAD DOWN       |
+| L   | 0   |   1  |    0    |        | D-PAD LEFT       |
+| A   | 0   |   1  |    0    |        | A BUTTON         |
+| B   | 0   |   1  |    0    |        | B BUTTON         |
+| X   | 0   |   1  |    0    |        | X BUTTON         |
+| Y   | 0   |   1  |    0    |        | Y BUTTON         |
+| L1  | 0   |   1  |    0    |        | L1 BUTTON        |
+| R1  | 0   |   1  |    0    |        | R1 BUTTON        |
+| L2  | 0   |   2  |    0    | ✅     | L2 BUTTON        |
+| R2  | 0   |   2  |    0    | ✅     | R2 BUTTON        |
+| L3  | 0   |   1  |    0    |        | L3 BUTTON        |
+| R3  | 0   |   1  |    0    |        | R3 BUTTON        |
+| LSX | 0   |  14  |    7    | ✅     | L STICK X        |
+| LSY | 0   |  14  |    7    | ✅     | L STICK Y        |
+| RSX | 0   |  14  |    7    | ✅     | R STICK X        |
+| RSY | 0   |  14  |    7    | ✅     | R STICK Y        |
+
+- 一部のゲームパッドでは SELECT と START を取得できません
+    - NexusPlayer, FC30
+- 一部のゲームパッドでは SELECT と START が L3, R3 に割り当てられています
+    - FC801,SFC801
+- 一部のゲームパッドでは D-PAD で斜めを入力できません(同時押しをサポートしていません)
+    - FC30
+
 
 ### pads[n].edge
 
-`pads[n].edge = { U,R,D,L,A,B,X,Y,L1,R1,L2,R2,L3,R3,LSX,LSY,RSX,RSY }` から、前回との差分情報を取得できます。全て Boolean 値です。変化した場所が true になります。
+`pads[n].edge = { U, R, D, L, A, B, X, Y, L1, R1, L2, R2, L3, R3, LSX, LSY, RSX, RSY }` から、前回からの差分情報(Boolean値)を取得できます。変化した場所が true になります。
 
