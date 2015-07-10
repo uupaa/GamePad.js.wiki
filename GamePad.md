@@ -1,8 +1,8 @@
 GamePad.js が提供している API です。
 
-- new GamePads
-- GamePads#active
-- GamePads#scan
+- [new GamePads](#new-gamepads)
+- [GamePads#active](#gamepadsprototypeactive)
+- [GamePads#scan](#gamepadsprototypescan)
 
 ## new GamePads
 
