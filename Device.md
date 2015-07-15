@@ -13,7 +13,7 @@ GamePad.js がサポートしているゲームパッドの一覧です。
   | [FC-30][]         | 😧    | ✅      | ✅    |       |       |       |
   | [FC-801][]        | ✅    | ✅      | ✅    |       | SELECT | START |
   | [SFC-801][]       | ✅    | ✅      | ✅    |       | SELECT | START |
-  | [CT-V9][]         | ✅    | ✅      | ✅    | L2=⑥<br>R2=③ | SELECT | START |
+  | [CT-V9][]         | ✅    | ✅      | ✅    | ✅    | SELECT | START |
 
 - FC30 の D-PAD は斜め方向の入力ができません
 - FC801 と SFC801 の SELECT/START は L3,R3 にアサインしています
