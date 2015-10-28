@@ -1,23 +1,25 @@
 GamePad.js は [Gamepad API](http://www.w3.org/TR/gamepad/) を使いやすくラップしたものです。
 
-`var pads = new GamePads()` で、ゲームパッドの接続を待ちます。  
-`pads[0]` に最初に接続したパッドの情報が入ります。パッドは同時に4つまで接続できます。
+`var pad = new GamePad()` で、ゲームパッドの接続を待ちます。  
+`pad[0]` に最初に接続したパッドの情報が入ります。パッドは同時に4つまで接続できます。
 
 
 ```js
-var pads = new GamePads();
+var pad = new GamePad(function(connect(player) { // @arg UINT8 - player number. 0 - 3
+    console.log("connected. player: " + player); // player は 0 から 3 までの値です
+});
 
 function gameLoop() {
-    if (pads.active) { // 接続中のパッドがあれば true
-        pads.scan();   // 最新のボタンやスティックの状態をスキャンします
+    if (pad.connected) { // 接続中のパッドがあれば true
+        pad.input();     // 最新のボタンやスティックの状態をスキャンします
 
-        if (pads[0]) { // 最初に接続されたパッドが有効か
-            input(pads[0].value, // パッドのボタンやスティックの現在値
-                  pads[0].edge); // 前回との差分情報
+        if (pad[0]) { // 最初に接続されたパッドが有効か
+            input(pad[0].values, // パッドのボタンやスティックの現在値
+                  pad[0].diffs); // 前回との差分情報
         }
-        if (pads[1]) { // 2番目に接続されたパッドが有効か
-            input(pads[1].value, // パッドのボタンやスティックの現在値
-                  pads[1].edge); // 前回との差分情報
+        if (pad[1]) { // 2番目に接続されたパッドが有効か
+            input(pad[1].values, // パッドのボタンやスティックの現在値
+                  pad[1].diffs); // 前回との差分情報
         }
     }
     update(); // omit
@@ -26,13 +28,13 @@ function gameLoop() {
 }
 gameLoop();
 
-function input(value,  // @arg Object - current values
-               edge) { // @arg Object - edge values
-    // value = { U,R,D,L,A,B,X,Y,L1,R1,L2,R2,L3,R3,LSX,LSY,RSX,RSY }
-    // edge  = { U,R,D,L,A,B,X,Y,L1,R1,L2,R2,L3,R3,LSX,LSY,RSX,RSY }
+function input(values,  // @arg Uint8Array - current values
+               diffs) { // @arg Uint8Array - diff values
+    // values = [U, R, D, L, A, B, C, X, Y, Z, L1, R1, L3, R3, S1, S2, LX, LY, RX, RY, L2, R2]
+    // diffs  = [U, R, D, L, A, B, C, X, Y, Z, L1, R1, L3, R3, S1, S2, LX, LY, RX, RY, L2, R2]
     // --- Jump ---
-    if (edge.A) {
-        if (value.A) {     // A BUTTON OFF -> ON
+    if (diffs[GAMEPAD_KEY_A]) {
+        if (values[GAMEPAD_KEY_A]) { // A BUTTON OFF -> ON
             startJump(...);
         } else {           // A BUTTON ON -> OFF
             endJump(...);
@@ -40,15 +42,13 @@ function input(value,  // @arg Object - current values
     }
 
     // --- D-PAD ---
-    if (value.L) {
+    if (values[GAMEPAD_KEY_L]) {
         moveLeft(...);
-    } else if (value.R) {
+    } else if (values[GAMEPAD_KEY_R]) {
         moveRight(...);
     }
 }
 ```
-
-
 
 
 サポートしている[デバイスの一覧](./Device)も御覧ください。
