@@ -14,12 +14,12 @@ GamePad.js が提供している API です。
 
 ## new GamePad
 
-`var pad = new GamePad(connect:Function = null, disconnect:Function = null)` で、ゲームパッドの接続を開始します。
+`var pad = new GamePad(**connect**:Function = null, **disconnect**:Function = null)` で、ゲームパッドの接続を開始します。
 
-connect にはパッド接続時にコールバックする関数 connect(player:UINT8):void を指定します。省略が可能です。    
-player にはプレイヤー番号が格納されています。この値は数値の 0,1,2,3 のいずれかになります。
+**connect** にはパッド接続時にコールバックする関数 connect(**player**:UINT8):void を指定します。省略が可能です。    
+**player** にはプレイヤー番号が格納されています。この値は数値の 0,1,2,3 のいずれかになります。
 
-disconnect にはパッド切断時にコールバックする関数 disconnect(player:UINT8):void を指定します。省略が可能です。
+**disconnect** にはパッド切断時にコールバックする関数 disconnect(**player**:UINT8):void を指定します。省略が可能です。
 
 最初に接続されたパッドの情報は pad[0] から取得できます。  
 
@@ -35,9 +35,9 @@ GamePad#input():void は、ゲームパッドから情報を取得します。
 
 - n には 0 〜 3 の値が入ります
 - values は Uint8Array(22) の配列です。現在の値が格納されています。
-    - values[GamePad.GAMEPAD_KEY_U] には 十字キーの上の情報が格納されています
-- diffs は Uint8Array(22) の配列です。前回の pad.input() した時点からの差分情報が格納されています。
-    - diffs[GamePad.GAMEPAD_KEY_U] には 十字キーの上の情報が格納されています
+    - `pad[n].values[GAMEPAD_KEY_U]` には 十字キーの上の情報が格納されています
+- diffs は Uint8Array(22) の配列です。前回の pad.input() からの差分情報が格納されています。
+    - `pad[n].diffs[GAMEPAD_KEY_U]` には 十字キーの上の情報が格納されています
 
 ```js
 var pad = new GamePad();
