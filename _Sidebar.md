@@ -1,4 +1,4 @@
-[Home](./Home)
+[Spec](./Home)
 
-- [API](./GamePad)
+- [API Spec](./GamePad)
 - [Device](./Device)
