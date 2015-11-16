@@ -15,7 +15,7 @@ GamePad.js がサポートしているゲームパッドの一覧です。
 | [SFC-801][]               | ✅     | ✅                                |              | ✅        |          |          |                      | S1=SELECT<br>S2=START |
 | [CT-V9][]                 | ✅     | A=①<br>B=②<br>X=④<br>Y=⑤     | C=③<br>Z=⑥ |          | L2=⑦<br>R2=⑧ | S1=⑨<br>S2=⑩ |          |                       |
 
-- Limitation
+- Limitation 😧
     - FC30 の D-PAD は斜め方向の入力ができません
     - DualShock4 は LX を取得できません
 
