@@ -46,8 +46,8 @@ function gameLoop() {
     if (pad.connected) {
         pad.input();
         if (pad[0]) {
-            console.log(JSON.stringify(pad[0].value));
-            console.log(JSON.stringify(pad[0].edge));
+            console.log(JSON.stringify(pad[0].values));
+            console.log(JSON.stringify(pad[0].diffs));
         }
     }
     requestAnimationFrame(gameLoop);
@@ -76,7 +76,7 @@ gameLoop();
 `pad[n].diffs = new Uint8Array([U, R, D, L, A, B, C, X, Y, Z, L1, R1, L3, R3, S1, S2, LX, LY, RX, RY, L2, R2
 ])` から、前回からの差分情報(Boolean値)を取得できます。変化した場所が true になります。
 
-| 前回の値 | 今回の値 | edge | 状態                     |
+| 前回の値 | 今回の値 | diff value | 状態                     |
 |---------|---------|-------|-------------------------|
 | 0       | 0       | false | ボタンが離された状態が続いている |
 | 0       | 1       | true  | ボタンが押された         |
