@@ -14,7 +14,7 @@ GamePad.js が提供している API です。
 
 ## new GamePad
 
-`var pad = new GamePad(**connect**:Function = null, **disconnect**:Function = null)` で、ゲームパッドの接続を開始します。
+var pad = new GamePad(**connect**:Function = null, **disconnect**:Function = null) で、ゲームパッドの接続を開始します。
 
 **connect** にはパッド接続時にコールバックする関数 connect(**player**:UINT8):void を指定します。省略が可能です。    
 **player** にはプレイヤー番号が格納されています。この値は数値の 0,1,2,3 のいずれかになります。
