@@ -9,8 +9,8 @@ var pad = new GamePad(function(connect(player) { // @arg UINT8 - player number. 
     console.log("connected. player: " + player); // player は 0 から 3 までの値です
 });
 
-function gameUpdate() { ... }
-function gameRender() { ... }
+function gameUpdate() { }
+function gameRender() { }
 function gameLoop() {
     if (pad.connected) { // 接続中のパッドがあれば true
         pad.input();     // 最新のボタンやスティックの状態をスキャンします
