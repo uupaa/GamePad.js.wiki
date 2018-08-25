@@ -9,21 +9,25 @@ var pad = new GamePad(function(connect(player) { // @arg UINT8 - player number. 
     console.log("connected. player: " + player); // player は 0 から 3 までの値です
 });
 
+function gameUpdate() { ... }
+function gameRender() { ... }
 function gameLoop() {
     if (pad.connected) { // 接続中のパッドがあれば true
         pad.input();     // 最新のボタンやスティックの状態をスキャンします
 
-        if (pad[0]) { // 最初に接続されたパッドが有効か
+        if (pad[0]) { // 最初に接続されたパッドがまだ有効なら true になります
             input(pad[0].values, // パッドのボタンやスティックの現在値
                   pad[0].diffs); // 前回との差分情報
         }
-        if (pad[1]) { // 2番目に接続されたパッドが有効か
+        if (pad[1]) { // 2番目に接続されたパッドがまだ有効なら true になります
             input(pad[1].values, // パッドのボタンやスティックの現在値
                   pad[1].diffs); // 前回との差分情報
         }
+        if (pad[2]) { ... } // 3番目(略)
+        if (pad[3]) { ... } // 4番目(略)
     }
-    update(); // omit
-    render(); // omit
+    gameUpdate();
+    gameRender();
     requestAnimationFrame(gameLoop);
 }
 gameLoop();
