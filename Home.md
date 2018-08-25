@@ -36,7 +36,7 @@ function input(values,  // @arg Uint8Array - current values
                diffs) { // @arg Uint8Array - diff values
     // values = [U, R, D, L, A, B, C, X, Y, Z, L1, R1, L3, R3, S1, S2, LX, LY, RX, RY, L2, R2]
     // diffs  = [U, R, D, L, A, B, C, X, Y, Z, L1, R1, L3, R3, S1, S2, LX, LY, RX, RY, L2, R2]
-    // --- Jump ---
+    // --- Aボタンで Jump ---
     if (diffs[GAMEPAD_KEY_A]) {
         if (values[GAMEPAD_KEY_A]) { // A BUTTON OFF -> ON
             startJump(...);
@@ -45,7 +45,7 @@ function input(values,  // @arg Uint8Array - current values
         }
     }
 
-    // --- D-PAD ---
+    // --- 十字キーの左右で移動 ---
     if (values[GAMEPAD_KEY_L]) {
         moveLeft(...);
     } else if (values[GAMEPAD_KEY_R]) {
